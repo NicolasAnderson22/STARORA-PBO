@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="10" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.MemberTableController">
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15"/>
+    </padding>
+    
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Nama:"/>
+        <TextField fx:id="txtNama" promptText="Nama Member"/>
+        <Label text="Email:"/>
+        <TextField fx:id="txtEmail" promptText="Email Member"/>
+        <Label text="Password:"/>
+        <PasswordField fx:id="txtPassword" promptText="Password baru (kosongkan saat update)"/>
+        <Label text="Level:"/>
+        <ComboBox fx:id="cbLevel" promptText="Pilih Level"/>
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="Tambah Member" onAction="#handleAddMember" style="-fx-background-color: #006241; -fx-text-fill: white;"/>
+        <Button text="Update Member" onAction="#handleUpdateMember"/>
+        <Button text="Hapus Member" onAction="#handleDeleteMember" style="-fx-background-color: #d9534f; -fx-text-fill: white;"/>
+        <Button text="Clear Form" onAction="#clearForm"/>
+    </HBox>
+
+    <TableView fx:id="memberTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+            <TableColumn fx:id="colNama" text="Nama Member" prefWidth="180"/>
+            <TableColumn fx:id="colEmail" text="Email" prefWidth="200"/>
+            <TableColumn fx:id="colLevel" text="Level Tier" prefWidth="100"/>
+            <TableColumn fx:id="colStars" text="Total Stars" prefWidth="100"/>
+        </columns>
+    </TableView>
+</VBox>

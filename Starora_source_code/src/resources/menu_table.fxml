@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="10" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.MenuTableController">
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15"/>
+    </padding>
+
+    <!-- Form Input Menu -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Nama Item:"/>
+        <TextField fx:id="txtNamaItem" promptText="Caffe Latte"/>
+        <Label text="Kategori:"/>
+        <TextField fx:id="txtKategori" promptText="Beverage/Food"/>
+        <Label text="Harga (Rp):"/>
+        <TextField fx:id="txtHarga" promptText="48000"/>
+        <Label text="Star Cost:"/>
+        <TextField fx:id="txtStarCost" promptText="60"/>
+    </HBox>
+
+    <!-- Tombol Aksi CRUD -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="Tambah Menu" onAction="#handleAddMenu" style="-fx-background-color: #006241; -fx-text-fill: white;"/>
+        <Button text="Update Menu" onAction="#handleUpdateMenu"/>
+        <Button text="Hapus Menu" onAction="#handleDeleteMenu" style="-fx-background-color: #d9534f; -fx-text-fill: white;"/>
+        <Button text="Clear Form" onAction="#clearForm"/>
+    </HBox>
+
+    <!-- Tabel Menu -->
+    <TableView fx:id="menuTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+            <TableColumn fx:id="colNama" text="Nama Item" prefWidth="200"/>
+            <TableColumn fx:id="colKategori" text="Kategori" prefWidth="120"/>
+            <TableColumn fx:id="colHarga" text="Harga (Rp)" prefWidth="120"/>
+            <TableColumn fx:id="colStarCost" text="Star Cost" prefWidth="100"/>
+        </columns>
+    </TableView>
+</VBox>

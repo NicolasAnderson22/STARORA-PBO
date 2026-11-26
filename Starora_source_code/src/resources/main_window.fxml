@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.MainWindowController"
+            stylesheets="@css/style.css"
+            styleClass="main-root">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="16" styleClass="top-bar">
+            <VBox spacing="2">
+                <Label text="STARORA REWARDS" styleClass="top-brand"/>
+                <Label text="Management System" styleClass="top-subtitle"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <VBox alignment="CENTER_RIGHT" spacing="2">
+                <Label fx:id="lblWelcome" text="Halo" styleClass="welcome-label"/>
+                <Label fx:id="lblAccount" text="" styleClass="account-label"/>
+            </VBox>
+            <Button text="Logout" onAction="#handleLogout" styleClass="logout-button"/>
+        </HBox>
+    </top>
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE" styleClass="main-tabs">
+            <tabs>
+                <Tab text="Member Rewards">
+                    <content>
+                        <fx:include source="member_table.fxml"/>
+                    </content>
+                </Tab>
+                <Tab text="Daftar Menu">
+                    <content>
+                        <fx:include source="menu_table.fxml"/>
+                    </content>
+                </Tab>
+                <Tab text="Riwayat Transaksi">
+                    <content>
+                        <fx:include source="transaksi_table.fxml"/>
+                    </content>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+</BorderPane>

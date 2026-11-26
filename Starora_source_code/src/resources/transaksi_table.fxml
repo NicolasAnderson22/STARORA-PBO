@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="10" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.TransaksiTableController">
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15"/>
+    </padding>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Pilih Member:"/>
+        <ComboBox fx:id="cbMember" promptText="Pilih Member" prefWidth="190"/>
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Pilih Menu:"/>
+        <ComboBox fx:id="cbMenu" promptText="Pilih Menu" prefWidth="240"/>
+        <Label text="Jumlah:"/>
+        <TextField fx:id="txtJumlah" promptText="1" prefWidth="65"/>
+        <Button text="Tambah ke Keranjang" onAction="#handleAddToCart"
+                style="-fx-background-color: #006241; -fx-text-fill: white; -fx-font-weight: bold;"/>
+    </HBox>
+
+    <Label text="Keranjang Pesanan" style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+    <ListView fx:id="lvCart" prefHeight="105" minHeight="75"/>
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Hapus Produk Terpilih" onAction="#handleRemoveCartItem"/>
+        <Button text="Kosongkan Keranjang" onAction="#handleClearCart"/>
+        <Label fx:id="lblTotalKeranjang" text="Total: Rp0"
+               style="-fx-font-weight: bold; -fx-font-size: 13px;"/>
+        <Button text="Proses Satu Pesanan" onAction="#handleCreateOrder"
+                style="-fx-background-color: #006241; -fx-text-fill: white; -fx-font-weight: bold;"/>
+    </HBox>
+
+    <Separator/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Riwayat Transaksi" style="-fx-font-weight: bold; -fx-font-size: 14px;" HBox.hgrow="ALWAYS"/>
+        <Button text="Cetak Struk Terpilih" onAction="#handlePrintSelectedReceipt"
+                style="-fx-background-color: #006241; -fx-text-fill: white; -fx-font-weight: bold;"/>
+    </HBox>
+    <TableView fx:id="transaksiTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" text="ID Pesanan" prefWidth="75"/>
+            <TableColumn fx:id="colMember" text="Member" prefWidth="155"/>
+            <TableColumn fx:id="colMenu" text="Daftar Produk" prefWidth="260"/>
+            <TableColumn fx:id="colWaktu" text="Tanggal &amp; Waktu" prefWidth="145"/>
+            <TableColumn fx:id="colJumlah" text="Total Qty" prefWidth="75"/>
+            <TableColumn fx:id="colTotal" text="Total Bayar" prefWidth="115"/>
+            <TableColumn fx:id="colStars" text="+ Stars" prefWidth="70"/>
+        </columns>
+    </TableView>
+</VBox>
